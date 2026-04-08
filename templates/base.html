@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная студент</title>
+    <link rel="stylesheet" href="/static/base.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="/static/Icon.ico" sizes="any">
+<body>
+    <div class="upper-page">
+        <h2 class="lab-work">Лабораторная<br>практическая работа</h2>
+        <div class="city-and-date">
+            <h3 id="currentDate"></h3>
+        </div>
+        <h6 class="info-text">Кафедра технологии продуктов питания, ФГБОУ ВО Дальрыбвтуз<br>
+            Тренажер по моделированию комбинированных рыбных продуктов.</h6>
+    </div>
+    
+    <div class="group-selection">
+        <label class="group-label" for="group">Выберите группу:</label>
+        <select class="groups" name="groups" id="group">
+            <option value="group1">Дальрыбвтузовцы 1</option>
+            <option value="group2">Дальрыбвтузовцы 2</option>
+            <option value="group3">Дальрыбвтузовцы 3</option>
+        </select>
+    </div>
+
+    <div class="add-ingredient">
+        <label class="add-label" for="addButton">Добавить продукт?:</label>
+        <button class="add-button" id="addButton" onclick="addIngredient()"><h1>+</h1></button>
+    </div>
+
+    <form action="/filled_form" method="post" id="ingredientsPost" class="form-ingredients">
+        <div id="itemsDynamic" class="items-dynamic"></div>
+
+        <div class="extra-options">
+            <div class="WIP">
+                WIP
+            </div>
+
+            <div class="cooking-options">
+                <p>жарить, готовить на пару, запекать</p>
+                <img class="cooking-option" src="/static/fry.png" alt="жарка">
+                <img class="cooking-option" src="/static/steam.png" alt="готовка на пару">
+                <img class="cooking-option" src="/static/roast.png" alt="запекание">
+            </div>
+
+            <div class="loss-wrapper">
+                <input disabled type="checkbox" class="loss-check" id="lossCheck">
+                <label class="loss-label" for="lossCheck">Учёт потерь при готовке</label>
+            </div>
+        </div>
+
+        <input class="submit" type="submit" value="Рассчитать">
+    </form>
+
+    {% if results %}
+        <div class="results-wrapper">
+            <h3>Результат рассчётов:</h3>
+            <h4>Калории: {{ results.total_calories }}</h4>
+            <h4>Белки: {{ results.total_protein }} г.</h4>
+            <h4>Жиры: {{ results.total_fat }} г.</h4>
+            <h4>Углеводы: {{ results.total_carbs }} г.</h4>
+
+            <h4>Витамины: {% for vitamin in results.vitamins %}{{ vitamin }} {% endfor %}</h4>
+
+            <h4>Минералы: {% for mineral in results.minerals %}{{ mineral }} {% endfor %}</h4>
+
+            <h3>Продукты:</h3>
+            {% for i in range(products | length) %}
+                <h4>{{ products[i] }}: {{ weights[i] }} г.</h4>
+            {% endfor %}
+
+            <textarea class="comment" id="comment" 
+            placeholder="Необязательный комментарий. Можете описать вкус, цвет, запах и привлекательность полученной котлеты" 
+            autocomplete="off"></textarea>
+        </div>
+    {% endif %}
+
+</body>
+<script src="/static/base.js"></script>
+</html>

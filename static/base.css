@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    font-family: "Manrope", sans-serif;
+}
+
+body {
+    color: #606060;
+    display: grid;
+}
+
+.upper-page {
+    background-color: #003b49;
+    color: #90dae2;
+    text-align: center;
+    display: inline-block;
+}
+
+.lab-work,
+.city-and-date,
+.info-text {padding: 4px;}
+
+.group-selection {
+    display: flex;
+    justify-content: center;
+    padding: 8px;
+}
+.group-label {
+    height: 40px;
+    align-content: center;
+}
+.groups {
+    border: 0;
+    width: 170px;
+    height: 40px;
+}
+
+.add-ingredient {
+    justify-self: center;
+    display: grid;
+}
+.add-label {
+    height: 40px;
+    align-content: center;
+    pointer-events:none;
+    grid-column: 1;
+    align-self: center;
+}
+.add-button {
+    height: 50px;
+    width: 50px;
+    margin: 8px;
+    border: 0;
+    font-size: 100%;
+    grid-column: 2;
+}
+
+.form-ingredients {
+    display: grid;
+}
+.ingredients-list {
+    border: 1px solid #ccc;
+    background: #fff;
+    position: absolute;
+    display: none;
+    z-index: 1000;
+    justify-self: center;
+}
+.ingredient-row {
+    display: grid;
+    justify-self: center;
+    margin: 8px;
+}
+
+.cool-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    position: static;
+}
+.cool-wrapper label.text {
+  font-size: 0.75rem;
+  color: #000000;
+  font-weight: 700;
+  position: relative;
+  top: 0.5rem;
+  margin: 0 0 0 7px;
+  padding: 0 3px;
+  background: #e8e8e8;
+  width: fit-content;
+}
+.cool-wrapper input[type="text"].input {
+  padding: 11px 10px;
+  font-size: 0.75rem;
+  border: 1px #000000 solid;
+  background: #e8e8e8;
+}
+.cool-wrapper input[type="text"].input:focus {
+  outline: none;
+}
+
+.cool-wrapper-2 {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    position: static;
+    width: 50px;
+}
+.cool-wrapper-2 label.text {
+  font-size: 0.75rem;
+  color: #000000;
+  font-weight: 700;
+  position: relative;
+  top: 0.5rem;
+  margin: 0 0 0 7px;
+  padding: 0 3px;
+  background: #e8e8e8;
+  width: fit-content;
+}
+.cool-wrapper-2 input[type="text"].input {
+  padding: 11px 10px;
+  font-size: 0.75rem;
+  border: 1px #000000 solid;
+  background: #e8e8e8;
+}
+.cool-wrapper-2 input[type="text"].input:focus {
+  outline: none;
+}
+
+.search-wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+.dropdown-search {
+    justify-self: center;
+    height: 50px;
+    width: 100%;
+}
+.ingredient-item {
+    padding: 8px;
+    width: 170px;
+    cursor: pointer;
+}
+.ingredient-item:hover {
+    background-color: #f0f0f0;
+}
+.amount-input {
+    height: 50px;
+    width: 100%;
+}
+.delete-btn {
+    height: 50px;
+    width: 50px;
+    min-width: 50px;
+    align-self: end;
+    margin: 8px;
+    border: 0;
+    font-size: 120%;
+    font-weight: bolder;
+    margin-top: 20px;
+}
+
+.comment {
+    height: 130px;
+    margin-top: 8px;
+    overflow: auto;
+    resize: none;
+}
+
+.extra-options {
+    display: grid;
+    margin-top: 12px;
+}
+
+
+.WIP {
+    position: absolute;
+    grid-column: span 3;
+    grid-row: span 2;
+    background-color: #000000d4;
+    padding: 55px 120px 55px 120px;
+    font-size: larger;
+    font-weight: 900;
+    color: white;
+    align-self: center;
+    justify-self: center;
+}
+
+.cooking-options {
+    display: grid;
+    justify-self: center;
+}
+.cooking-options p {
+    grid-column-start: span 3;
+}
+.cooking-option {
+    height: 50px;
+    width: 50px;
+    padding: 6px;
+    border: 1px solid #ccc;
+    background: #fff;
+    justify-self: center;
+}
+
+.loss-wrapper {
+    justify-self: center;
+    border: 1px solid #ccc;
+    padding: 8px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+}
+.loss-label {
+    padding-left: 4px;
+}
+
+.submit {
+    width: 60%;
+    height: 50px;
+    justify-self: center;
+    margin-top: 8px;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance:textfield;
+    appearance: textfield;
+}
+
+.results-wrapper {
+    display: flex;
+    justify-self: center;
+    flex-direction: column;
+}
+.results-wrapper h3 {
+    margin-top: 12px;
+}
